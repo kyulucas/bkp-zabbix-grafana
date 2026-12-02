@@ -3615,16 +3615,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 PARAIBA",
-          "value": "OLT HUAWEI MA5800X2 PARAIBA"
+          "selected": true,
+          "text": "OLT5800X7-POP-PARAIBA",
+          "value": "OLT5800X7-POP-PARAIBA"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X2 PARAIBA",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X7-POP-PARAIBA",
+            "value": "OLT5800X7-POP-PARAIBA"
+          }
+        ],
+        "query": "OLT5800X7-POP-PARAIBA",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
