@@ -3615,16 +3615,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 BEMPOSTA",
-          "value": "OLT HUAWEI MA5800X2 BEMPOSTA"
+          "selected": true,
+          "text": "OLT5800X2-POP-BMP",
+          "value": "OLT5800X2-POP-BMP"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X2 BEMPOSTA",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X2-POP-BMP",
+            "value": "OLT5800X2-POP-BMP"
+          }
+        ],
+        "query": "OLT5800X2-POP-BMP",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
