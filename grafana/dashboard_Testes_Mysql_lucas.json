@@ -89,7 +89,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
@@ -163,7 +163,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
@@ -237,7 +237,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
@@ -311,7 +311,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
@@ -385,7 +385,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
@@ -459,7 +459,7 @@
             "filter": "/.*/"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/Status da interface  GPON 0/2/(.*)/"
@@ -534,7 +534,7 @@
           },
           "hide": true,
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 SANTANA"
+            "filter": "OLT5800X2-POP-SANTANA"
           },
           "item": {
             "filter": "/GPON 0/2/(.*)/"
