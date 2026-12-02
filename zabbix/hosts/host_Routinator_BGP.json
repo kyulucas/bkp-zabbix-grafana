@@ -156,6 +156,13 @@
             ]
           }
         ],
+        "macros": [
+          {
+            "macro": "{$MEMORY.UTIL.MAX}",
+            "value": "80",
+            "description": "t273u 01/12/2026: memoria real Warning 80%"
+          }
+        ],
         "inventory_mode": "DISABLED"
       }
     ]
