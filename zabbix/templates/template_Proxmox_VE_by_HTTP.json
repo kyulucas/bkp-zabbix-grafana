@@ -2717,7 +2717,9 @@
             "trigger_prototypes": [
               {
                 "uuid": "5305bf2b71aa4b74917379c6e1b3c065",
-                "expression": "min(/Proxmox VE by HTTP/proxmox.qemu.mem[{#QEMU.ID}],5m) / last(/Proxmox VE by HTTP/proxmox.qemu.maxmem[{#QEMU.ID}]) * 100 >{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"{#QEMU.ID}\"}",
+                "expression": "min(/Proxmox VE by HTTP/proxmox.qemu.mem[{#QEMU.ID}],10m)/last(/Proxmox VE by HTTP/proxmox.qemu.maxmem[{#QEMU.ID}])*100>{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"{#QEMU.ID}\"}",
+                "recovery_mode": "RECOVERY_EXPRESSION",
+                "recovery_expression": "last(/Proxmox VE by HTTP/proxmox.qemu.mem[{#QEMU.ID}])/last(/Proxmox VE by HTTP/proxmox.qemu.maxmem[{#QEMU.ID}])*100<{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"{#QEMU.ID}\"}-5",
                 "name": "Proxmox VE: VM [{#NODE.NAME}/{#QEMU.NAME} ({#QEMU.ID})] high memory usage",
                 "event_name": "Proxmox VE: VM [{#NODE.NAME}/{#QEMU.NAME} ({#QEMU.ID})] high memory usage (over {$PVE.VM.MEMORY.PUSE.MAX.WARN:\"{#QEMU.ID}\"}% use)",
                 "opdata": "Current use: {ITEM.LASTVALUE1} of {ITEM.LASTVALUE2}",
@@ -3157,8 +3159,43 @@
           },
           {
             "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN}",
-            "value": "90",
+            "value": "95",
             "description": "Maximum used memory in percentage."
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/100\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - Zabbix"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/108\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - Altarede-01"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/112\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - Routinator"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/115\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - DNS-02"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/124\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - NetFastMon"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/125\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - ChatBot"
+          },
+          {
+            "macro": "{$PVE.VM.MEMORY.PUSE.MAX.WARN:\"qemu/139\"}",
+            "value": "101",
+            "description": "t273u 01/12/2026: silencia alerta PVE (memoria real monitorada no host) - DNS-01"
           }
         ],
         "valuemaps": [
