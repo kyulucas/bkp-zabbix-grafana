@@ -3614,16 +3614,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 LEVY",
-          "value": "OLT HUAWEI MA5800X2 LEVY"
+          "selected": true,
+          "text": "OLT5800X2-POP-LEVY",
+          "value": "OLT5800X2-POP-LEVY"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X2 LEVY",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X2-POP-LEVY",
+            "value": "OLT5800X2-POP-LEVY"
+          }
+        ],
+        "query": "OLT5800X2-POP-LEVY",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
