@@ -28,8 +28,8 @@
     "list": [
       {
         "current": {
-          "text": "OLT HUAWEI MA5800X17 CPD TR",
-          "value": "OLT HUAWEI MA5800X17 CPD TR"
+          "text": "OLT5800X17-CPD-TRTELECOM",
+          "value": "OLT5800X17-CPD-TRTELECOM"
         },
         "datasource": {
           "type": "alexanderzobnin-zabbix-datasource",
