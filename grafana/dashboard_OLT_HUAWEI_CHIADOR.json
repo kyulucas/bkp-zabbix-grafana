@@ -3615,8 +3615,9 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X17 CPD TR",
-          "value": "OLT HUAWEI MA5800X17 CPD TR"
+          "selected": true,
+          "text": "OLT-CHIADOR",
+          "value": "OLT-CHIADOR"
         },
         "hide": 2,
         "includeAll": false,
@@ -3626,11 +3627,11 @@
         "options": [
           {
             "selected": true,
-            "text": "OLT HUAWEI MA5800X17 CPD TR",
-            "value": "OLT HUAWEI MA5800X17 CPD TR"
+            "text": "OLT-CHIADOR",
+            "value": "OLT-CHIADOR"
           }
         ],
-        "query": "OLT HUAWEI MA5800X2 CHIADOR",
+        "query": "OLT-CHIADOR",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
