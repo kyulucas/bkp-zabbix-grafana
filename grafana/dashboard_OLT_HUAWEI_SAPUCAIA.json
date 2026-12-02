@@ -3618,16 +3618,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 SANTANA",
-          "value": "OLT HUAWEI MA5800X2 SANTANA"
+          "selected": true,
+          "text": "OLT-POP-SAPUCAIA",
+          "value": "OLT-POP-SAPUCAIA"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X7 SAPUCAIA",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT-POP-SAPUCAIA",
+            "value": "OLT-POP-SAPUCAIA"
+          }
+        ],
+        "query": "OLT-POP-SAPUCAIA",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
