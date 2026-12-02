@@ -199,8 +199,8 @@
     "list": [
       {
         "current": {
-          "text": "OLT ALBERTO TORRES",
-          "value": "OLT ALBERTO TORRES"
+          "text": "OLT5800X2-POP-ALBERTO-TORRES",
+          "value": "OLT5800X2-POP-ALBERTO-TORRES"
         },
         "datasource": {
           "type": "alexanderzobnin-zabbix-datasource",
