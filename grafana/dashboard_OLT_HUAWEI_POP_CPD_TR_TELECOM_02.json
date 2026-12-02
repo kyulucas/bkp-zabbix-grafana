@@ -3622,16 +3622,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X17 CPD TR",
-          "value": "OLT HUAWEI MA5800X17 CPD TR"
+          "selected": true,
+          "text": "OLT-CPD-02 CENTRO",
+          "value": "OLT-CPD-02 CENTRO"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X17 CPD-02 CENTRO",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT-CPD-02 CENTRO",
+            "value": "OLT-CPD-02 CENTRO"
+          }
+        ],
+        "query": "OLT-CPD-02 CENTRO",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
