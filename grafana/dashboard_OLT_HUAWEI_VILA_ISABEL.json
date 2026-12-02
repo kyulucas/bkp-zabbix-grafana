@@ -3910,8 +3910,9 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X7 VILA ISABEL",
-          "value": "OLT HUAWEI MA5800X7 VILA ISABEL"
+          "selected": true,
+          "text": "OLT-POP-VILLA-ISABEL",
+          "value": "OLT-POP-VILLA-ISABEL"
         },
         "hide": 2,
         "includeAll": false,
@@ -3921,11 +3922,11 @@
         "options": [
           {
             "selected": true,
-            "text": "OLT HUAWEI MA5800X7 VILA ISABEL",
-            "value": "OLT HUAWEI MA5800X7 VILA ISABEL"
+            "text": "OLT-POP-VILLA-ISABEL",
+            "value": "OLT-POP-VILLA-ISABEL"
           }
         ],
-        "query": "OLT HUAWEI MA5800X7 VILA ISABEL",
+        "query": "OLT-POP-VILLA-ISABEL",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
