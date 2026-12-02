@@ -3616,16 +3616,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X17 CPD TR",
-          "value": "OLT HUAWEI MA5800X17 CPD TR"
+          "selected": true,
+          "text": "OLT5800X17-CPD-TRTELECOM",
+          "value": "OLT5800X17-CPD-TRTELECOM"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X17 CPD TR",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X17-CPD-TRTELECOM",
+            "value": "OLT5800X17-CPD-TRTELECOM"
+          }
+        ],
+        "query": "OLT5800X17-CPD-TRTELECOM",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
