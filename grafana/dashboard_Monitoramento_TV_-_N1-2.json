@@ -3443,7 +3443,7 @@
             "filter": "OLT"
           },
           "host": {
-            "filter": "OLT HUAWEI MA5800X2 PARAIBA"
+            "filter": "OLT5800X7-POP-PARAIBA"
           },
           "item": {
             "filter": "Temperatura 1"
