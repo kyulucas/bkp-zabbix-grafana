@@ -3614,16 +3614,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 SIMAO PEREIRA",
-          "value": "OLT HUAWEI MA5800X2 SIMAO PEREIRA"
+          "selected": true,
+          "text": "OLT5800X2-POP-SIMAOPEREIRA",
+          "value": "OLT5800X2-POP-SIMAOPEREIRA"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X2 SIMAO PEREIRA",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X2-POP-SIMAOPEREIRA",
+            "value": "OLT5800X2-POP-SIMAOPEREIRA"
+          }
+        ],
+        "query": "OLT5800X2-POP-SIMAOPEREIRA",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
