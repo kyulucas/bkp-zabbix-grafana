@@ -3616,8 +3616,9 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X17 CPD TR",
-          "value": "OLT HUAWEI MA5800X17 CPD TR"
+          "selected": true,
+          "text": "OLT5800X2-POP-SANTANA",
+          "value": "OLT5800X2-POP-SANTANA"
         },
         "hide": 2,
         "includeAll": false,
@@ -3627,11 +3628,11 @@
         "options": [
           {
             "selected": true,
-            "text": "OLT HUAWEI MA5800X17 CPD TR",
-            "value": "OLT HUAWEI MA5800X17 CPD TR"
+            "text": "OLT5800X2-POP-SANTANA",
+            "value": "OLT5800X2-POP-SANTANA"
           }
         ],
-        "query": "OLT HUAWEI MA5800X2 SANTANA",
+        "query": "OLT5800X2-POP-SANTANA",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
