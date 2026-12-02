@@ -3617,16 +3617,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "OLT HUAWEI MA5800X2 ALBERTO TORRES",
-          "value": "OLT HUAWEI MA5800X2 ALBERTO TORRES"
+          "selected": true,
+          "text": "OLT5800X2-POP-ALBERTO-TORRES",
+          "value": "OLT5800X2-POP-ALBERTO-TORRES"
         },
         "hide": 2,
         "includeAll": false,
         "label": "OLT",
         "multi": false,
         "name": "OLT",
-        "options": [],
-        "query": "OLT HUAWEI MA5800X2 ALBERTO TORRES",
+        "options": [
+          {
+            "selected": true,
+            "text": "OLT5800X2-POP-ALBERTO-TORRES",
+            "value": "OLT5800X2-POP-ALBERTO-TORRES"
+          }
+        ],
+        "query": "OLT5800X2-POP-ALBERTO-TORRES",
         "skipUrlSync": false,
         "type": "custom",
         "valuesFormat": "csv"
