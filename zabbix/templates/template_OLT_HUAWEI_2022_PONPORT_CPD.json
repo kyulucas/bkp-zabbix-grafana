@@ -1,0 +1,883 @@
+{
+  "zabbix_export": {
+    "version": "7.0",
+    "template_groups": [
+      {
+        "uuid": "6c92f3f890c844dbbdef071cdf3a5aff",
+        "name": "A10 Thunder"
+      },
+      {
+        "uuid": "6e81bcd291e94cd38c02d1964c71d73d",
+        "name": "DATACOM TX-RX"
+      },
+      {
+        "uuid": "85dcfb92cf3f48e7bb9089342e98559c",
+        "name": "DM - Templates"
+      },
+      {
+        "uuid": "0d2c6f08c26b484381ca1c8e9f18bc4d",
+        "name": "GBICS"
+      },
+      {
+        "uuid": "950009e89a5745dea074690688766694",
+        "name": "HUAWEI"
+      },
+      {
+        "uuid": "7d9b9033ef5e409f8dd158865d918a19",
+        "name": "Huawei - Fontes Retificadoras"
+      },
+      {
+        "uuid": "1b739b8fe8be49b28cf437f5d5ec9b41",
+        "name": "HUAWEI BGP"
+      },
+      {
+        "uuid": "69e5786504d64482ad0d54289032b456",
+        "name": "OLT_HUAWEI"
+      },
+      {
+        "uuid": "7d9b9033ef5e409f8dd158865d918a18",
+        "name": "Switches Intelbras - Capacitação Redes"
+      },
+      {
+        "uuid": "9a8c032b388f4d81a5b4fef524f87d84",
+        "name": "Technobox - DNS"
+      },
+      {
+        "uuid": "7df96b18c230490a9a0a9e2307226338",
+        "name": "Templates"
+      },
+      {
+        "uuid": "61c7592baccc46468e9ad8f7efdf6ea2",
+        "name": "Templates-SBS"
+      },
+      {
+        "uuid": "a571c0d144b14fd4a87a9d9b2aa9fcd6",
+        "name": "Templates/Applications"
+      },
+      {
+        "uuid": "381f4baa52d64b59950b150f3a67ceca",
+        "name": "Templates/Cloud"
+      },
+      {
+        "uuid": "57b7ae836ca64446ba2c296389c009b7",
+        "name": "Templates/Modules"
+      },
+      {
+        "uuid": "36bff6c29af64692839d077febfc7079",
+        "name": "Templates/Network devices"
+      },
+      {
+        "uuid": "846977d1dfed4968bc5f8bdb363285bc",
+        "name": "Templates/Operating systems"
+      },
+      {
+        "uuid": "31a2c7b235b1462495f4bad087ee8943",
+        "name": "Templates Huawei"
+      },
+      {
+        "uuid": "f1537448b0da4ebb870d18790c1cec56",
+        "name": "Templates SNMP Devices"
+      }
+    ],
+    "templates": [
+      {
+        "uuid": "5b9f976de93b4966adaef06e9d59a36e",
+        "template": "OLT_HUAWEI_2022_PONPORT_CPD",
+        "name": "OLT_HUAWEI_2022_PONPORT_CPD",
+        "templates": [
+          {
+            "name": "Cloud - Huawei OLT MA5800"
+          },
+          {
+            "name": "Template Module Generic SNMP"
+          }
+        ],
+        "groups": [
+          {
+            "name": "OLT_HUAWEI"
+          }
+        ],
+        "items": [
+          {
+            "uuid": "0694e2ce6eac44cdb89cf23061c7f925",
+            "name": "Contador por PON (JSON)",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#STATUS}, .1.3.6.1.4.1.2011.6.128.1.1.2.46.1.15]",
+            "key": "contpon",
+            "delay": "2m",
+            "history": "1d",
+            "value_type": "TEXT",
+            "trends": "0",
+            "preprocessing": [
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#SNMPINDEX}",
+                  "PON"
+                ]
+              },
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#STATUS}",
+                  "STATUS"
+                ]
+              },
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "valueObj = JSON.parse(value);\nvalueObj.forEach(function (el) {\n    el[\"PON\"] = el[\"PON\"].replace(/\\.(\\d+)/g, \"\");\n});\nreturn JSON.stringify(valueObj);"
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONT-PON"
+              }
+            ]
+          },
+          {
+            "uuid": "94bfe632bfb44d2393dd0cd05bbb5544",
+            "name": "ONUs OFFLINE",
+            "type": "DEPENDENT",
+            "key": "onu.offline",
+            "delay": "0",
+            "history": "30d",
+            "trends": "90d",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "function qtd_clientes(json,status){\n     var count=0;\n     for (var index in json){\n       var statusONU = json[index][\"STATUS\"];\n       \n       if (statusONU == status){\n         count+=1;\n       }\n     }\n     return count;\n}\n\nvar file = JSON.parse(value);\n/* {#STATUS} 1 - UP | 0 - DOWN | -1 - INVALID */\nvar json = qtd_clientes(file,2);\nreturn JSON.stringify(json);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "contpon"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "TOTAIS ONUs"
+              }
+            ]
+          },
+          {
+            "uuid": "b66a86886a4d47309515822859162596",
+            "name": "ONUs ONLINE",
+            "type": "DEPENDENT",
+            "key": "onu.online",
+            "delay": "0",
+            "history": "30d",
+            "trends": "90d",
+            "preprocessing": [
+              {
+                "type": "JAVASCRIPT",
+                "parameters": [
+                  "function qtd_clientes(json,status){\n     var count=0;\n     for (var index in json){\n       var statusONU = json[index][\"STATUS\"];\n       \n       if (statusONU == status){\n         count+=1;\n       }\n     }\n     return count;\n}\n\nvar file = JSON.parse(value);\n/* {#STATUS} 1 - UP | 0 - DOWN | -1 - INVALID */\nvar json = qtd_clientes(file,1);\nreturn JSON.stringify(json);"
+                ]
+              }
+            ],
+            "master_item": {
+              "key": "contpon"
+            },
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "TOTAIS ONUs"
+              }
+            ]
+          },
+          {
+            "uuid": "4839b64b83ef43868d8aab847b65cccf",
+            "name": "PON autenticadas walk (por porta)",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#ONTNUM},1.3.6.1.4.1.2011.6.128.1.1.2.21.1.16]",
+            "key": "pon.auth.walk",
+            "delay": "5m",
+            "history": "1d",
+            "value_type": "TEXT",
+            "trends": "0",
+            "preprocessing": [
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#SNMPINDEX}",
+                  "IDX"
+                ]
+              },
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#ONTNUM}",
+                  "ONTNUM"
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONT-PON-PORT"
+              }
+            ]
+          },
+          {
+            "uuid": "124a9f0b624f4bc9b42b5245ca2fc7b6",
+            "name": "PON online walk (por porta)",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#ONTNUM},1.3.6.1.4.1.2011.6.145.1.1.1.6.1.7]",
+            "key": "pon.online.walk",
+            "delay": "2m",
+            "history": "1d",
+            "value_type": "TEXT",
+            "trends": "0",
+            "preprocessing": [
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#SNMPINDEX}",
+                  "IDX"
+                ]
+              },
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#ONTNUM}",
+                  "ONTNUM"
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONT-PON-PORT"
+              }
+            ]
+          },
+          {
+            "uuid": "7338d51f82414ae1ad1ea2c75f3afcbf",
+            "name": "Temperatura 1",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "1.3.6.1.4.1.2011.2.6.7.1.1.2.1.10.0.1",
+            "key": "temperatura",
+            "delay": "2m",
+            "history": "10d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Temperatura"
+              }
+            ]
+          },
+          {
+            "uuid": "5b234b15d5dd40bda8a8265ac0e410e2",
+            "name": "Temperatura 2",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "1.3.6.1.4.1.2011.2.6.7.1.1.2.1.10.0.2",
+            "key": "temperatura2",
+            "delay": "2m",
+            "history": "10d",
+            "trends": "30d",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "Temperatura"
+              }
+            ]
+          },
+          {
+            "uuid": "b996795ce2ca44a59128eac02fee9af8",
+            "name": "TRAFEGO TOTAL ENTRADA",
+            "type": "CALCULATED",
+            "key": "total.entrada",
+            "delay": "3m",
+            "history": "10d",
+            "trends": "30d",
+            "units": "bps",
+            "params": "sum(last_foreach(//neeet.if.in[*]))"
+          },
+          {
+            "uuid": "821c595005ca45cfbc5a47bf8b9bd42f",
+            "name": "TOTAL DE ONU",
+            "type": "CALCULATED",
+            "key": "total.onu",
+            "history": "30d",
+            "trends": "90d",
+            "params": "last(//onu.online)+last(//onu.offline)",
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "TOTAIS ONUs"
+              }
+            ]
+          },
+          {
+            "uuid": "479ffd996e9147468595e8b2b0f5cabb",
+            "name": "TRAFEGO TOTAL SAIDA",
+            "type": "CALCULATED",
+            "key": "total.saida",
+            "delay": "3m",
+            "history": "10d",
+            "trends": "30d",
+            "units": "bps",
+            "params": "sum(last_foreach(//neeet.if.out[*]))"
+          }
+        ],
+        "discovery_rules": [
+          {
+            "uuid": "7c6a927c5cbf4c64acb3340098604b94",
+            "name": "Descoberta LLD Informacoes da fan",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#FAN},.1.3.6.1.4.1.2011.6.1.1.5.1.1]",
+            "key": "Descoberta.lld.fan.unica",
+            "delay": "1h",
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "ba1c6a81a3b5410a8f31ddc21491912b",
+                "name": "hwFanRowStatus",
+                "type": "SNMP_AGENT",
+                "snmp_oid": ".1.3.6.1.4.1.2011.6.1.1.5.1.6.{#SNMPINDEX}",
+                "key": "hwFanRowStatus.[{#SNMPINDEX}]",
+                "delay": "10m",
+                "history": "30d",
+                "trends": "90d",
+                "valuemap": {
+                  "name": "HUAWEI-ENTITY-EXTENT-MIB::hwEntityFanState"
+                },
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Fans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "7503f3e0d9b24edba91b07ee6dd98336",
+            "name": "OLT Boards",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#OLTBOARD},1.3.6.1.4.1.2011.6.3.3.2.1.1]",
+            "key": "hwSlotIndex",
+            "delay": "2h",
+            "lifetime": "3d",
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "5e039c6a7d5c4235a0bc7c0a3d90d574",
+                "name": "{#SNMPINDEX}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.2.6.7.1.1.2.1.6.{#SNMPINDEX}",
+                "key": "MemoryUtilBoard[{#SNMPINDEX}]",
+                "delay": "4m",
+                "history": "30d",
+                "trends": "90d",
+                "units": "%",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "MEMORIA_PLACA"
+                  }
+                ]
+              },
+              {
+                "uuid": "e7a9c84751a143b5b075bc30b507bbbb",
+                "name": "{#SNMPINDEX}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.6.3.3.2.1.13.{#SNMPINDEX}",
+                "key": "OltBoardCpuTemp[{#SNMPINDEX}]",
+                "delay": "10m",
+                "history": "30d",
+                "trends": "90d",
+                "units": "ºC",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "TEMPERATURA_PLACA"
+                  }
+                ]
+              },
+              {
+                "uuid": "d6f34fe37a20442484372a827cb94b22",
+                "name": "{#SNMPINDEX}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.2.6.7.1.1.2.1.5.{#SNMPINDEX}",
+                "key": "OltCpuUtilBoard[{#SNMPINDEX}]",
+                "delay": "5m",
+                "history": "30d",
+                "trends": "90d",
+                "units": "%",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "CPU_PLACA"
+                  }
+                ]
+              },
+              {
+                "uuid": "160d954305b14c84b62ad884e8a5d471",
+                "name": "{#SNMPINDEX}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.2.6.7.1.1.2.1.8.{#SNMPINDEX}",
+                "key": "slotstatus[{#SNMPINDEX}]",
+                "delay": "6m",
+                "history": "30d",
+                "trends": "90d",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "STATUS_PLACA"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "fecde28f35294cf39f1938e851dc47aa",
+            "name": "Interfaces Gpon",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#PLACA},1.3.6.1.4.1.2011.6.3.3.2.1.1,{#GPON},1.3.6.1.2.1.31.1.1.1.1]",
+            "key": "interfaces.gpon",
+            "delay": "1h",
+            "filter": {
+              "conditions": [
+                {
+                  "macro": "{#GPON}",
+                  "value": "GPON",
+                  "formulaid": "A"
+                }
+              ]
+            },
+            "lifetime": "30d",
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "a1344f61131f44b5906a6ec93edc79cd",
+                "name": "{#GPON} - TOTAL AUTENTICADAS",
+                "type": "DEPENDENT",
+                "key": "hwGponDeviceOltControlOntNum.[{#SNMPINDEX}]",
+                "delay": "0",
+                "history": "10d",
+                "trends": "30d",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$.[?(@.IDX == '{#SNMPINDEX}')].ONTNUM.first()"
+                    ],
+                    "error_handler": "DISCARD_VALUE"
+                  }
+                ],
+                "master_item": {
+                  "key": "pon.auth.walk"
+                },
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "AUTENTICADAS_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "c4f059ee7c814fb8b837ae408bb6efd9",
+                "name": "{#GPON} - TEMPERATURA",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.6.128.1.1.2.23.1.1.{#SNMPINDEX}",
+                "key": "hwGponOltOpticsDdmInfoTemperature.[{#SNMPINDEX}]",
+                "delay": "5m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "C",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "TEMPERATURA_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "87fe4adfb38f4ee59a51b799e0e416f1",
+                "name": "{#GPON} - TX POWER",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.4.1.2011.6.128.1.1.2.23.1.4.{#SNMPINDEX}",
+                "key": "hwGponOltOpticsDdmInfoTxPower.[{#SNMPINDEX}]",
+                "delay": "10m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "dBm",
+                "preprocessing": [
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "0.01"
+                    ]
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "POTENCIA_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "c5c77842bd7d47949ee502102184d410",
+                "name": "{#GPON} - TOTAL ONLINE",
+                "type": "DEPENDENT",
+                "key": "interface.[\"{#GPON}\"]",
+                "delay": "0",
+                "history": "30d",
+                "trends": "90d",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$.[?(@.IDX == '{#SNMPINDEX}')].ONTNUM.first()"
+                    ],
+                    "error_handler": "DISCARD_VALUE"
+                  }
+                ],
+                "master_item": {
+                  "key": "pon.online.walk"
+                },
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "ONLINE_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "0eca7794f85148559fecc33595c63263",
+                "name": "{#GPON} - TOTAL OFFLINE",
+                "type": "CALCULATED",
+                "key": "interfaceoffline.[\"{#GPON}\"]",
+                "delay": "2m",
+                "history": "30d",
+                "trends": "90d",
+                "params": "max(last(//hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])-last(//interface.[\"{#GPON}\"]),0)",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "OFFLINE_PON"
+                  }
+                ]
+              }
+            ],
+            "trigger_prototypes": [
+              {
+                "uuid": "6c0b42c493cd4c92b847e58b86e1a5ff",
+                "expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])\n-\nmin(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"],5m)\n>=8\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interface.[\"{#GPON}\"])>0",
+                "name": "8+ Clientes ficaram off na PON {#GPON}",
+                "priority": "WARNING",
+                "dependencies": [
+                  {
+                    "name": "Queda massiva detecada em {#GPON} 50%",
+                    "expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "QUEDA_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "889fa435191f4d29abbd4ba937c31a2e",
+                "expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                "recovery_mode": "RECOVERY_EXPRESSION",
+                "recovery_expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3",
+                "name": "Queda massiva detecada em {#GPON}",
+                "priority": "HIGH",
+                "tags": [
+                  {
+                    "tag": "QUEDA_PON"
+                  }
+                ]
+              },
+              {
+                "uuid": "d7d929c78caf41a8910dc11832f1e206",
+                "expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                "recovery_mode": "RECOVERY_EXPRESSION",
+                "recovery_expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3",
+                "name": "Queda massiva detecada em {#GPON} 50%",
+                "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Queda massiva detecada em {#GPON}",
+                    "expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022_PONPORT_CPD/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "QUEDA_PON"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "8e762810ce3948f6a4152b92fb44aacb",
+            "name": "Network interfaces ETH",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#IFOPERSTATUS},1.3.6.1.2.1.2.2.1.8,{#IFADMINSTATUS},1.3.6.1.2.1.2.2.1.7,{#IFALIAS},1.3.6.1.2.1.31.1.1.1.18,{#IFNAME},1.3.6.1.2.1.31.1.1.1.1,{#IFDESCR},1.3.6.1.2.1.2.2.1.2,{#IFTYPE},1.3.6.1.2.1.2.2.1.3]",
+            "key": "net.if.discovery.eth",
+            "delay": "1h",
+            "filter": {
+              "conditions": [
+                {
+                  "macro": "{#IFNAME}",
+                  "value": "^eth",
+                  "formulaid": "A"
+                },
+                {
+                  "macro": "{#IFOPERSTATUS}",
+                  "value": "(1|2|3|4|5|7)",
+                  "formulaid": "B"
+                }
+              ]
+            },
+            "lifetime": "3d",
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "0637137238bc4d9898444c204b0bb935",
+                "name": "Trafego de Entrada na Interface {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.31.1.1.1.6.{#SNMPINDEX}",
+                "key": "neeet.if.in[ifHCInOctets.{#SNMPINDEX}]",
+                "delay": "3m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "bps",
+                "preprocessing": [
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "8"
+                    ]
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND",
+                    "parameters": [
+                      ""
+                    ]
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Network"
+                  }
+                ]
+              },
+              {
+                "uuid": "a7a5deca9d994b1a807780ffa487352d",
+                "name": "Trafego de Saida na Interface {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.31.1.1.1.10.{#SNMPINDEX}",
+                "key": "neeet.if.out[ifHCOutOctets.{#SNMPINDEX}]",
+                "delay": "3m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "bps",
+                "preprocessing": [
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "8"
+                    ]
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND",
+                    "parameters": [
+                      ""
+                    ]
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Network"
+                  }
+                ]
+              },
+              {
+                "uuid": "8e36a4df0cc84087bb097e65adf922ee",
+                "name": "Status da interface  {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.2.2.1.8.{#SNMPINDEX}",
+                "key": "neeet.if.status[ifOperStatus.{#SNMPINDEX}]",
+                "history": "10d",
+                "trends": "30d",
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Net_status"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "uuid": "e6b5a5a8564b425ea26bb328ce829f53",
+            "name": "Network interfaces PON",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#IFOPERSTATUS},1.3.6.1.2.1.2.2.1.8,{#IFADMINSTATUS},1.3.6.1.2.1.2.2.1.7,{#IFALIAS},1.3.6.1.2.1.31.1.1.1.18,{#IFNAME},1.3.6.1.2.1.31.1.1.1.1,{#IFDESCR},1.3.6.1.2.1.2.2.1.2,{#IFTYPE},1.3.6.1.2.1.2.2.1.3]",
+            "key": "net.if.discovery.pon",
+            "delay": "1h",
+            "filter": {
+              "conditions": [
+                {
+                  "macro": "{#IFNAME}",
+                  "value": "^GPON",
+                  "formulaid": "A"
+                },
+                {
+                  "macro": "{#IFOPERSTATUS}",
+                  "value": "(1|2|3|4|5|7)",
+                  "formulaid": "B"
+                }
+              ]
+            },
+            "lifetime": "3d",
+            "enabled_lifetime_type": "DISABLE_NEVER",
+            "item_prototypes": [
+              {
+                "uuid": "a958671b7ace4f1496f8eb1b46828584",
+                "name": "Trafego de Entrada na Interface {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.31.1.1.1.6.{#SNMPINDEX}",
+                "key": "nee.if.in[ifHCInOctets.{#SNMPINDEX}]",
+                "delay": "3m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "bps",
+                "preprocessing": [
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "8"
+                    ]
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND",
+                    "parameters": [
+                      ""
+                    ]
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Network"
+                  }
+                ]
+              },
+              {
+                "uuid": "d88564db229847e29ec43209e07499fa",
+                "name": "Trafego de Saida na Interface {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.31.1.1.1.10.{#SNMPINDEX}",
+                "key": "neet.if.out[ifHCOutOctets.{#SNMPINDEX}]",
+                "delay": "3m",
+                "history": "10d",
+                "trends": "30d",
+                "units": "bps",
+                "preprocessing": [
+                  {
+                    "type": "MULTIPLIER",
+                    "parameters": [
+                      "8"
+                    ]
+                  },
+                  {
+                    "type": "CHANGE_PER_SECOND",
+                    "parameters": [
+                      ""
+                    ]
+                  }
+                ],
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Network"
+                  }
+                ]
+              },
+              {
+                "uuid": "38d0334b922f48b7ba27487ac0e8aa43",
+                "name": "Status da interface  {#IFNAME}",
+                "type": "SNMP_AGENT",
+                "snmp_oid": "1.3.6.1.2.1.2.2.1.8.{#SNMPINDEX}",
+                "key": "neet.if.status[ifOperStatus.{#SNMPINDEX}]",
+                "history": "10d",
+                "trends": "30d",
+                "valuemap": {
+                  "name": "INFERTACEPON"
+                },
+                "tags": [
+                  {
+                    "tag": "Application",
+                    "value": "Net_status"
+                  }
+                ],
+                "trigger_prototypes": [
+                  {
+                    "uuid": "ff7be01048534807baab979578fd2935",
+                    "expression": "count(/OLT_HUAWEI_2022_PONPORT_CPD/neet.if.status[ifOperStatus.{#SNMPINDEX}],6m,,\"2\")>5",
+                    "recovery_mode": "RECOVERY_EXPRESSION",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022_PONPORT_CPD/neet.if.status[ifOperStatus.{#SNMPINDEX}])<>2",
+                    "name": "Interface {#IFNAME}: Link down",
+                    "priority": "HIGH",
+                    "manual_close": "YES",
+                    "tags": [
+                      {
+                        "tag": "PORTA_OFF_PON"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "valuemaps": [
+          {
+            "uuid": "b6f48005d15f4e3f9a05428f8921f18e",
+            "name": "HUAWEI-ENTITY-EXTENT-MIB::hwEntityFanState",
+            "mappings": [
+              {
+                "value": "1",
+                "newvalue": "normal"
+              },
+              {
+                "value": "2",
+                "newvalue": "abnormal"
+              }
+            ]
+          },
+          {
+            "uuid": "d50867951f8845beaacf98a65407f0c7",
+            "name": "INFERTACEPON",
+            "mappings": [
+              {
+                "value": "1",
+                "newvalue": "UP"
+              },
+              {
+                "value": "2",
+                "newvalue": "DOWN"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
