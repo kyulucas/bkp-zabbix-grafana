@@ -157,7 +157,7 @@
             "interface_ref": "if1",
             "triggers": [
               {
-                "expression": "last(/CCR1036 BGP Telefonia/mikrotik_bgp_ssh.py[\"ping\",\"{HOST.IP}\",\"{$MK.SSH.USER}\",\"{$MK.SSH.PASSWORD}\",\"172.19.1.1\",\"ok\",\"{$MK.PING.COUNT}\"])=0",
+                "expression": "max(/CCR1036 BGP Telefonia/mikrotik_bgp_ssh.py[\"ping\",\"{HOST.IP}\",\"{$MK.SSH.USER}\",\"{$MK.SSH.PASSWORD}\",\"172.19.1.1\",\"ok\",\"{$MK.PING.COUNT}\"],#2)=0",
                 "name": "MikroTik SSH Ping FAILED to 172.19.1.1",
                 "priority": "HIGH",
                 "description": "Ping nativo do host. Alarme se o MikroTik nao alcancar 172.19.1.1.",
@@ -199,7 +199,7 @@
             "interface_ref": "if1",
             "triggers": [
               {
-                "expression": "last(/CCR1036 BGP Telefonia/mikrotik_bgp_ssh.py[\"ping\",\"{HOST.IP}\",\"{$MK.SSH.USER}\",\"{$MK.SSH.PASSWORD}\",\"187.51.97.158\",\"ok\",\"{$MK.PING.COUNT}\"])=0",
+                "expression": "max(/CCR1036 BGP Telefonia/mikrotik_bgp_ssh.py[\"ping\",\"{HOST.IP}\",\"{$MK.SSH.USER}\",\"{$MK.SSH.PASSWORD}\",\"187.51.97.158\",\"ok\",\"{$MK.PING.COUNT}\"],#2)=0",
                 "name": "MikroTik SSH Ping FAILED to 187.51.97.158",
                 "priority": "HIGH",
                 "description": "Ping extra no host CCR1036 BGP Telefonia. Alarme se o MikroTik nao alcancar 187.51.97.158.",
