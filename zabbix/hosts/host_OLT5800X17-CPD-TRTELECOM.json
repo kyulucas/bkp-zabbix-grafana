@@ -97,7 +97,7 @@
         "name": "OLT5800X17-CPD-TRTELECOM",
         "templates": [
           {
-            "name": "OLT_HUAWEI_2022_PONPORT_CPD"
+            "name": "OLT_HUAWEI_2022"
           }
         ],
         "groups": [
