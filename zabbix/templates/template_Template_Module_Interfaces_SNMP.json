@@ -245,14 +245,6 @@
                     "tag": "Application",
                     "value": "speed"
                   }
-                ],
-                "trigger_prototypes": [
-                  {
-                    "uuid": "07264bafbf1e484fbbacc088d00b781b",
-                    "expression": "(last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#1)<>last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#2))=1",
-                    "name": "{#IFNAME}({#IFALIAS}) - ALTERAÇÃO NA VELOCIDADE DA PORTA",
-                    "priority": "AVERAGE"
-                  }
                 ]
               },
               {
@@ -286,6 +278,14 @@
                     "manual_close": "YES"
                   }
                 ]
+              }
+            ],
+            "trigger_prototypes": [
+              {
+                "uuid": "07264bafbf1e484fbbacc088d00b781b",
+                "expression": "(last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#1)<>last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#2))=1 and last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#1)>0 and last(/Template Module Interfaces SNMP/net.if.speed[ifHighSpeed.{#SNMPINDEX}],#2)>0 and last(/Template Module Interfaces SNMP/net.if.status[ifOperStatus.{#SNMPINDEX}])<>2",
+                "name": "{#IFNAME}({#IFALIAS}) - ALTERAÇÃO NA VELOCIDADE DA PORTA",
+                "priority": "AVERAGE"
               }
             ]
           }
