@@ -108,6 +108,7 @@
             "history": "1d",
             "value_type": "TEXT",
             "trends": "0",
+            "status": "DISABLED",
             "preprocessing": [
               {
                 "type": "STR_REPLACE",
@@ -140,22 +141,12 @@
           {
             "uuid": "f342774565c540e98ac06a59028bfb31",
             "name": "ONUs OFFLINE",
-            "type": "DEPENDENT",
+            "type": "CALCULATED",
             "key": "onu.offline",
-            "delay": "0",
+            "delay": "2m",
             "history": "30d",
             "trends": "90d",
-            "preprocessing": [
-              {
-                "type": "JAVASCRIPT",
-                "parameters": [
-                  "function qtd_clientes(json,status){\n     var count=0;\n     for (var index in json){\n       var statusONU = json[index][\"STATUS\"];\n       \n       if (statusONU == status){\n         count+=1;\n       }\n     }\n     return count;\n}\n\nvar file = JSON.parse(value);\n/* {#STATUS} 1 - UP | 0 - DOWN | -1 - INVALID */\nvar json = qtd_clientes(file,2);\nreturn JSON.stringify(json);"
-                ]
-              }
-            ],
-            "master_item": {
-              "key": "contpon"
-            },
+            "params": "max(last(//total.onu)-last(//onu.online),0)",
             "tags": [
               {
                 "tag": "Application",
@@ -166,26 +157,82 @@
           {
             "uuid": "d7432ed3ee424af3a043e6393f5ed206",
             "name": "ONUs ONLINE",
-            "type": "DEPENDENT",
+            "type": "CALCULATED",
             "key": "onu.online",
-            "delay": "0",
+            "delay": "2m",
             "history": "30d",
             "trends": "90d",
-            "preprocessing": [
-              {
-                "type": "JAVASCRIPT",
-                "parameters": [
-                  "function qtd_clientes(json,status){\n     var count=0;\n     for (var index in json){\n       var statusONU = json[index][\"STATUS\"];\n       \n       if (statusONU == status){\n         count+=1;\n       }\n     }\n     return count;\n}\n\nvar file = JSON.parse(value);\n/* {#STATUS} 1 - UP | 0 - DOWN | -1 - INVALID */\nvar json = qtd_clientes(file,1);\nreturn JSON.stringify(json);"
-                ]
-              }
-            ],
-            "master_item": {
-              "key": "contpon"
-            },
+            "params": "sum(last_foreach(//interface.[*]))",
             "tags": [
               {
                 "tag": "Application",
                 "value": "TOTAIS ONUs"
+              }
+            ]
+          },
+          {
+            "uuid": "17b2312bb8b34c8fa74fbeee952e3681",
+            "name": "PON autenticadas walk (por porta)",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#ONTNUM},1.3.6.1.4.1.2011.6.128.1.1.2.21.1.16]",
+            "key": "pon.auth.walk",
+            "delay": "5m",
+            "history": "1d",
+            "value_type": "TEXT",
+            "trends": "0",
+            "preprocessing": [
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#SNMPINDEX}",
+                  "IDX"
+                ]
+              },
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#ONTNUM}",
+                  "ONTNUM"
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONT-PON-PORT"
+              }
+            ]
+          },
+          {
+            "uuid": "bd25631f0e634d9284b3f67db09a1ac3",
+            "name": "PON online walk (por porta)",
+            "type": "SNMP_AGENT",
+            "snmp_oid": "discovery[{#ONTNUM},1.3.6.1.4.1.2011.6.145.1.1.1.6.1.7]",
+            "key": "pon.online.walk",
+            "delay": "2m",
+            "history": "1d",
+            "value_type": "TEXT",
+            "trends": "0",
+            "preprocessing": [
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#SNMPINDEX}",
+                  "IDX"
+                ]
+              },
+              {
+                "type": "STR_REPLACE",
+                "parameters": [
+                  "{#ONTNUM}",
+                  "ONTNUM"
+                ]
+              }
+            ],
+            "tags": [
+              {
+                "tag": "Application",
+                "value": "CONT-PON-PORT"
               }
             ]
           },
@@ -239,7 +286,7 @@
             "key": "total.onu",
             "history": "30d",
             "trends": "90d",
-            "params": "last(//onu.online)+last(//onu.offline)",
+            "params": "sum(last_foreach(//hwGponDeviceOltControlOntNum.[*]))",
             "tags": [
               {
                 "tag": "Application",
@@ -391,12 +438,23 @@
               {
                 "uuid": "dd8ea947aa814be3ba062118bbafdd32",
                 "name": "{#GPON} - TOTAL AUTENTICADAS",
-                "type": "SNMP_AGENT",
-                "snmp_oid": "1.3.6.1.4.1.2011.6.128.1.1.2.21.1.16.{#SNMPINDEX}",
+                "type": "DEPENDENT",
                 "key": "hwGponDeviceOltControlOntNum.[{#SNMPINDEX}]",
-                "delay": "1h",
+                "delay": "0",
                 "history": "10d",
                 "trends": "30d",
+                "preprocessing": [
+                  {
+                    "type": "JSONPATH",
+                    "parameters": [
+                      "$.[?(@.IDX == '{#SNMPINDEX}')].ONTNUM.first()"
+                    ],
+                    "error_handler": "DISCARD_VALUE"
+                  }
+                ],
+                "master_item": {
+                  "key": "pon.auth.walk"
+                },
                 "tags": [
                   {
                     "tag": "Application",
@@ -458,12 +516,13 @@
                   {
                     "type": "JSONPATH",
                     "parameters": [
-                      "$.[?(@.PON == '{#SNMPINDEX}' && @['STATUS'] == '1')].length()"
-                    ]
+                      "$.[?(@.IDX == '{#SNMPINDEX}')].ONTNUM.first()"
+                    ],
+                    "error_handler": "DISCARD_VALUE"
                   }
                 ],
                 "master_item": {
-                  "key": "contpon"
+                  "key": "pon.online.walk"
                 },
                 "tags": [
                   {
@@ -475,22 +534,12 @@
               {
                 "uuid": "1c2f060909c04e88808957d28bed2b73",
                 "name": "{#GPON} - TOTAL OFFLINE",
-                "type": "DEPENDENT",
+                "type": "CALCULATED",
                 "key": "interfaceoffline.[\"{#GPON}\"]",
-                "delay": "0",
+                "delay": "2m",
                 "history": "30d",
                 "trends": "90d",
-                "preprocessing": [
-                  {
-                    "type": "JSONPATH",
-                    "parameters": [
-                      "$.[?(@.PON == '{#SNMPINDEX}' && @['STATUS'] != '1')].length()"
-                    ]
-                  }
-                ],
-                "master_item": {
-                  "key": "contpon"
-                },
+                "params": "max(last(//hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])-last(//interface.[\"{#GPON}\"]),0)",
                 "tags": [
                   {
                     "tag": "Application",
@@ -502,14 +551,19 @@
             "trigger_prototypes": [
               {
                 "uuid": "9773a224c418430490d262beb44879a8",
-                "expression": "min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)\n-\nmin(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],5m)\n>=8\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0",
+                "expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])\n-\nmin(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],5m)\n>=8\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0",
                 "name": "8+ Clientes ficaram off na PON {#GPON}",
                 "priority": "WARNING",
                 "dependencies": [
                   {
+                    "name": "Queda massiva detecada em {#GPON}",
+                    "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
+                  },
+                  {
                     "name": "Queda massiva detecada em {#GPON} 50%",
-                    "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
-                    "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
+                    "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3\nor last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9"
                   }
                 ],
                 "tags": [
@@ -520,7 +574,7 @@
               },
               {
                 "uuid": "b3acf33c5aed475db615a3abdba0b2ef",
-                "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
                 "recovery_mode": "RECOVERY_EXPRESSION",
                 "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3",
                 "name": "Queda massiva detecada em {#GPON}",
@@ -533,18 +587,11 @@
               },
               {
                 "uuid": "40142bf2ae4c42c0818088d697e42baf",
-                "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.5\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
                 "recovery_mode": "RECOVERY_EXPRESSION",
-                "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3",
+                "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3\nor last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
                 "name": "Queda massiva detecada em {#GPON} 50%",
                 "priority": "AVERAGE",
-                "dependencies": [
-                  {
-                    "name": "Queda massiva detecada em {#GPON}",
-                    "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand min(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"],#2)>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
-                    "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
-                  }
-                ],
                 "tags": [
                   {
                     "tag": "QUEDA_PON"
