@@ -1,7 +1,7 @@
 {
   "scriptid": "4",
   "name": "Alarm dedicados",
-  "command": "curl -X POST \"https://webhook.trtelecom.net/webhook/alerta-dedicado-zap\" \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d \"{\\\"host\\\": \\\"{HOST.NAME}\\\", \\\"trigger\\\": \\\"{TRIGGER.NAME}\\\", \\\"severity\\\": \\\"{TRIGGER.SEVERITY}\\\", \\\"event_id\\\": \\\"{EVENT.ID}\\\"}\"",
+  "command": "curl -X POST \"https://webhook.trtelecom.net/webhook/alerta-dedicado-zap\" \\\r\n  -H @/etc/zabbix/wauth.hdr \\\r\n  -H \"Content-Type: application/json\" \\\r\n  -d \"{\\\"host\\\": \\\"{HOST.NAME}\\\", \\\"trigger\\\": \\\"{TRIGGER.NAME}\\\", \\\"severity\\\": \\\"{TRIGGER.SEVERITY}\\\", \\\"event_id\\\": \\\"{EVENT.ID}\\\"}\"",
   "host_access": "2",
   "usrgrpid": "0",
   "groupid": "0",
