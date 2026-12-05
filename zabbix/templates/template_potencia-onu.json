@@ -101,7 +101,20 @@
             "url": "https://webhook.trtelecom.net/webhook/informacoes_potencia",
             "post_type": "JSON",
             "posts": "{\n\"login\": \"{HOST.NAME}\"\n}",
+            "headers": [
+              {
+                "name": "X-API-Key",
+                "value": "{$WAUTH_KEY}"
+              }
+            ],
             "request_method": "POST"
+          }
+        ],
+        "macros": [
+          {
+            "macro": "{$WAUTH_KEY}",
+            "type": "SECRET_TEXT",
+            "description": "wauth X-API-Key (sistema zabbix)"
           }
         ]
       }
