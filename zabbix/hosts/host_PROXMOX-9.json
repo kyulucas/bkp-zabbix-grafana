@@ -95,6 +95,7 @@
       {
         "host": "PROXMOX-9",
         "name": "PROXMOX-9",
+        "status": "DISABLED",
         "templates": [
           {
             "name": "Linux by SNMP"
