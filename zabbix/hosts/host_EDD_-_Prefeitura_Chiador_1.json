@@ -95,6 +95,7 @@
       {
         "host": "EDD - Prefeitura Chiador 1",
         "name": "EDD - Prefeitura Chiador 1",
+        "status": "DISABLED",
         "templates": [
           {
             "name": "DM DmOS"
