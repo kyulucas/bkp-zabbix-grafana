@@ -95,6 +95,7 @@
       {
         "host": "DEDICADO - 2021235 - Prefeitura de chiador",
         "name": "DEDICADO - 2021235 - Prefeitura de chiador",
+        "status": "DISABLED",
         "templates": [
           {
             "name": "potencia-onu"
