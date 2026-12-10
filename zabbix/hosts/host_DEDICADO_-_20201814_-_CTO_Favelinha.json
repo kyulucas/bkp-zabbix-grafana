@@ -95,6 +95,7 @@
       {
         "host": "DEDICADO - 20201814 - CTO Favelinha",
         "name": "DEDICADO - 20201814 - CTO Favelinha",
+        "status": "DISABLED",
         "templates": [
           {
             "name": "ping.cgnat"
