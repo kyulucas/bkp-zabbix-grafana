@@ -592,6 +592,13 @@
                 "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.45\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3\nor last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
                 "name": "Queda massiva detecada em {#GPON} 50%",
                 "priority": "AVERAGE",
+                "dependencies": [
+                  {
+                    "name": "Queda massiva detecada em {#GPON}",
+                    "expression": "last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])>=3\nand last(/OLT_HUAWEI_2022/interface.[\"{#GPON}\"])>0\nand last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])>=last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.9",
+                    "recovery_expression": "last(/OLT_HUAWEI_2022/interfaceoffline.[\"{#GPON}\"])<last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])*0.85\nor last(/OLT_HUAWEI_2022/hwGponDeviceOltControlOntNum.[{#SNMPINDEX}])<3"
+                  }
+                ],
                 "tags": [
                   {
                     "tag": "QUEDA_PON"
