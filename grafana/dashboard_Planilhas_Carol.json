@@ -26,13 +26,14 @@
         "type": "mysql",
         "uid": "bf5cl81i2yz28d"
       },
+      "description": "Por dia: preencha 'Data (DD/MM/AAAA)'. Mês inteiro: preencha 'Mês (MM/AAAA)' (tem prioridade sobre a data). Ambos vazios = hoje. Mostra títulos com vencimento no período que continuam em aberto.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
           "custom": {
-            "align": "auto",
+            "align": "center",
             "cellOptions": {
               "type": "auto"
             },
@@ -112,9 +113,10 @@
       "options": {
         "cellHeight": "sm",
         "showHeader": true,
+        "showRowNumbers": false,
         "zebraStriping": false
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "dataset": "ALTAREDE",
@@ -125,7 +127,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n    b.COD_CLIENTE AS `Cód. Cliente`,\n    a.NOME AS `Nome`,\n    DATE_FORMAT(b.DATA_VENCIMENTO, '%d/%m/%Y') AS `Data do vencimento`,\n    a.TELEFONE_CELULAR1 AS `Telefone 1`,\n    a.TELEFONE_RESIDENCIAL AS `Telefone 2`,\n    b.VALOR_TOTAL AS `Valor`\nFROM ALTAREDE.CTSARECEBER AS b FORCE INDEX (DATA_VENCIMENTO)\nLEFT JOIN ALTAREDE.CLIENTE AS a\n    ON a.COD_CLIENTE = b.COD_CLIENTE\n-- X = data digitada em DD/MM/AAAA na variável data_ref. Se vazia OU inválida (STR_TO_DATE devolve NULL), usa a data de hoje (CURDATE()).\nCROSS JOIN (SELECT COALESCE(STR_TO_DATE(NULLIF(TRIM('${data_ref}'), ''), '%d/%m/%Y'), CURDATE()) AS X) AS d\nWHERE\n    b.DATA_VENCIMENTO = d.X\n    AND b.EXCLUIDO = 'N'\n    AND (b.DATA_PAGAMENTO IS NULL OR b.DATA_PAGAMENTO <= '0000-00-00')\nORDER BY a.NOME",
+          "rawSql": "SELECT\n    b.COD_CLIENTE AS `Cód. Cliente`,\n    a.NOME AS `Nome`,\n    DATE_FORMAT(b.DATA_VENCIMENTO, '%d/%m/%Y') AS `Data do vencimento`,\n    a.TELEFONE_CELULAR1 AS `Telefone 1`,\n    a.TELEFONE_RESIDENCIAL AS `Telefone 2`,\n    b.VALOR_TOTAL AS `Valor`\nFROM ALTAREDE.CTSARECEBER AS b FORCE INDEX (DATA_VENCIMENTO)\nLEFT JOIN ALTAREDE.CLIENTE AS a\n    ON a.COD_CLIENTE = b.COD_CLIENTE\n-- Período: se mes_ref (MM/AAAA) estiver preenchido e válido, usa o mês inteiro; senão usa o dia de data_ref (DD/MM/AAAA); se também vazio/inválido, hoje.\nCROSS JOIN (\n    SELECT\n        COALESCE(m.ini, dd.dia) AS ini,\n        IF(m.ini IS NOT NULL, DATE_ADD(m.ini, INTERVAL 1 MONTH), DATE_ADD(dd.dia, INTERVAL 1 DAY)) AS fim\n    FROM\n        (SELECT STR_TO_DATE(CONCAT('01/', NULLIF(TRIM('${mes_ref}'), '')), '%d/%m/%Y') AS ini) AS m,\n        (SELECT COALESCE(STR_TO_DATE(NULLIF(TRIM('${data_ref}'), ''), '%d/%m/%Y'), CURDATE()) AS dia) AS dd\n) AS d\nWHERE\n    b.DATA_VENCIMENTO >= d.ini\n    AND b.DATA_VENCIMENTO < d.fim\n    AND b.EXCLUIDO = 'N'\n    AND (b.DATA_PAGAMENTO IS NULL OR b.DATA_PAGAMENTO <= '0000-00-00')\nORDER BY b.DATA_VENCIMENTO, a.NOME",
           "refId": "A",
           "sql": {
             "columns": [
@@ -146,7 +148,7 @@
           }
         }
       ],
-      "title": "Títulos em débito na data",
+      "title": "Títulos em débito (dia ou mês inteiro)",
       "type": "table"
     }
   ],
@@ -163,6 +165,18 @@
         "hide": 0,
         "label": "Data (DD/MM/AAAA)",
         "name": "data_ref",
+        "query": "",
+        "skipUrlSync": false,
+        "type": "textbox"
+      },
+      {
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "hide": 0,
+        "label": "Mês inteiro (MM/AAAA) - deixe vazio para usar a data",
+        "name": "mes_ref",
         "query": "",
         "skipUrlSync": false,
         "type": "textbox"
