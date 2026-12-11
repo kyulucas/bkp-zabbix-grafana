@@ -1,0 +1,444 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "CTOs ativas do Altarede com nome repetido (exceto CTO-SID e CTO-BZC). Chamado TR Chamados #102.",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 0,
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bf5cl81i2yz28d"
+      },
+      "description": "Quantos nomes de CTO aparecem mais de uma vez (sem CTO-SID e CTO-BZC).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 10,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "bf5cl81i2yz28d"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS valor FROM (SELECT UPPER(TRIM(NOME)) AS n, COUNT(*) AS rep FROM FTTH_CTO WHERE EXCLUIDO='N' AND UPPER(TRIM(NOME)) NOT IN ('CTO-SID','CTO-BZC') GROUP BY UPPER(TRIM(NOME)) HAVING COUNT(*)>1) d",
+          "refId": "A"
+        }
+      ],
+      "title": "Nomes de CTO repetidos",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bf5cl81i2yz28d"
+      },
+      "description": "Total de CTOs que carregam algum nome repetido; é o número de linhas da lista abaixo.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "orange",
+            "mode": "fixed"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "id": 11,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "bf5cl81i2yz28d"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(SUM(rep),0) AS valor FROM (SELECT UPPER(TRIM(NOME)) AS n, COUNT(*) AS rep FROM FTTH_CTO WHERE EXCLUIDO='N' AND UPPER(TRIM(NOME)) NOT IN ('CTO-SID','CTO-BZC') GROUP BY UPPER(TRIM(NOME)) HAVING COUNT(*)>1) d",
+          "refId": "A"
+        }
+      ],
+      "title": "CTOs envolvidas (linhas da lista)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bf5cl81i2yz28d"
+      },
+      "description": "Cadastros a mais: CTOs envolvidas menos os nomes distintos, ou seja, quantas sobrariam se cada nome ficasse com uma só.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "red",
+            "mode": "fixed"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "id": 12,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "bf5cl81i2yz28d"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COALESCE(SUM(rep)-COUNT(*),0) AS valor FROM (SELECT UPPER(TRIM(NOME)) AS n, COUNT(*) AS rep FROM FTTH_CTO WHERE EXCLUIDO='N' AND UPPER(TRIM(NOME)) NOT IN ('CTO-SID','CTO-BZC') GROUP BY UPPER(TRIM(NOME)) HAVING COUNT(*)>1) d",
+          "refId": "A"
+        }
+      ],
+      "title": "Cadastros a eliminar/renomear",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bf5cl81i2yz28d"
+      },
+      "description": "Dessas CTOs duplicadas, quantas estão sem nenhum cliente vinculado (qtdclientes = 0).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "fixed"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        }
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 13,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "bf5cl81i2yz28d"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT COUNT(*) AS valor FROM FTTH_CTO c JOIN (SELECT UPPER(TRIM(NOME)) AS n, COUNT(*) AS rep FROM FTTH_CTO WHERE EXCLUIDO='N' AND UPPER(TRIM(NOME)) NOT IN ('CTO-SID','CTO-BZC') GROUP BY UPPER(TRIM(NOME)) HAVING COUNT(*)>1) d ON d.n=UPPER(TRIM(c.NOME)) LEFT JOIN (SELECT COD_CTO, COUNT(DISTINCT COD_CLIENTE) AS qtd FROM FTTH_ONUS WHERE COD_CLIENTE IS NOT NULL AND TRIM(COD_CLIENTE)<>'' GROUP BY COD_CTO) u ON u.COD_CTO=c.COD_CTO WHERE c.EXCLUIDO='N' AND COALESCE(u.qtd,0)=0",
+          "refId": "A"
+        }
+      ],
+      "title": "CTOs duplicadas sem cliente",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "mysql",
+        "uid": "bf5cl81i2yz28d"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "footer": {
+              "reducers": [
+                "countAll"
+              ]
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "qtdclientes"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": 0
+                    },
+                    {
+                      "color": "transparent",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 24,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
+      "id": 20,
+      "options": {
+        "cellHeight": "sm",
+        "showHeader": true,
+        "showRowNumbers": false,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "nome"
+          }
+        ],
+        "zebraStriping": false
+      },
+      "pluginVersion": "13.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "mysql",
+            "uid": "bf5cl81i2yz28d"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT TRIM(c.NOME) AS nome, o.NOME AS olt, CONCAT(op.SLOT,'/',op.PORTA_PON) AS pon, COALESCE(u.qtd,0) AS qtdclientes\nFROM FTTH_CTO c JOIN (SELECT UPPER(TRIM(NOME)) AS n, COUNT(*) AS rep FROM FTTH_CTO WHERE EXCLUIDO='N' AND UPPER(TRIM(NOME)) NOT IN ('CTO-SID','CTO-BZC') GROUP BY UPPER(TRIM(NOME)) HAVING COUNT(*)>1) d ON d.n=UPPER(TRIM(c.NOME))\nLEFT JOIN FTTH_OLTS o ON o.COD_OLT=c.COD_OLT\nLEFT JOIN FTTH_OLT_PORTS op ON op.COD_OLT_PORTA=c.OLT_PORT\nLEFT JOIN (SELECT COD_CTO, COUNT(DISTINCT COD_CLIENTE) AS qtd FROM FTTH_ONUS WHERE COD_CLIENTE IS NOT NULL AND TRIM(COD_CLIENTE)<>'' GROUP BY COD_CTO) u ON u.COD_CTO=c.COD_CTO\nWHERE c.EXCLUIDO='N'\nORDER BY UPPER(TRIM(c.NOME)), o.NOME, op.SLOT, op.PORTA_PON, c.COD_CTO",
+          "refId": "A"
+        }
+      ],
+      "title": "CTOs duplicadas (ordenadas por nome)",
+      "type": "table"
+    }
+  ],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": [
+    "altarede",
+    "cto",
+    "ftth",
+    "qualidade-cadastro"
+  ],
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "10s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h",
+      "2h",
+      "1d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "Altarede — CTOs duplicadas (a corrigir)",
+  "uid": "ctos-dup-altarede"
+}
