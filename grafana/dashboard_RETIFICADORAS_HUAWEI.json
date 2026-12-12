@@ -44,7 +44,7 @@
         "content": "<div style=\"\n  display: flex; \n  align-items: center; \n  justify-content: center;\n  font-size: 25px; \n  font-weight: 700; \n  background-color: #1e2d79; \n  border-radius: 10px; \n  text-align: center;\n  padding: 10px;\n  gap: 20px;\n\">\n  <img \n    src=\"https://www.trtelecom.net/7c29480d-3cf8-4258-9b39-e32dfe42a7df.png\" \n    width=\"70px\"\n    style=\"flex-shrink: 0;\"\n  />\n  <p style=\"margin: 0;\">DASHBOARD RETIFICADORA HUAWEI ${Retificadora}</p>\n</div>\n",
         "mode": "markdown"
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [],
       "title": "",
       "transparent": true,
@@ -116,7 +116,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -229,7 +229,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -379,7 +379,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -492,7 +492,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -605,7 +605,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -684,7 +684,7 @@
         "content": "<div style=\"font-size:25px;font-weight:700; background-color:#1e2d79;border-radius:10px; text-align:center;\"><p>REDE CA ⚡</p></div>",
         "mode": "markdown"
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [],
       "title": "",
       "transparent": true,
@@ -753,7 +753,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -834,24 +834,24 @@
                   "text": "REDE ELÉTRICA"
                 },
                 "2": {
-                  "color": "semi-dark-blue",
+                  "color": "dark-red",
                   "index": 1,
-                  "text": "REDE ELÉTRICA"
+                  "text": "SEM ENERGIA (acOff)"
                 },
                 "3": {
-                  "color": "yellow",
+                  "color": "dark-red",
                   "index": 2,
-                  "text": "BATERIA"
+                  "text": "SEM ENERGIA (acAbsent)"
                 },
                 "4": {
                   "color": "semi-dark-yellow",
                   "index": 3,
-                  "text": "HIBERNANDO"
+                  "text": "SOBRETENSÃO"
                 },
-                "7": {
-                  "color": "dark-red",
+                "5": {
+                  "color": "dark-yellow",
                   "index": 4,
-                  "text": "OFFLINE"
+                  "text": "SUBTENSÃO"
                 }
               },
               "type": "value"
@@ -870,38 +870,7 @@
               }
             ]
           }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Bateria Li - Status Operacional",
-              "scope": "series"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "options": {
-                      "3": {
-                        "color": "dark-blue",
-                        "index": 0,
-                        "text": "REDE ELÉTRICA"
-                      },
-                      "5": {
-                        "color": "dark-yellow",
-                        "index": 1,
-                        "text": "BATERIA"
-                      }
-                    },
-                    "type": "value"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+        }
       },
       "gridPos": {
         "h": 3,
@@ -927,7 +896,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -984,62 +953,6 @@
           "triggers": {
             "acknowledged": 2
           }
-        },
-        {
-          "application": {
-            "filter": ""
-          },
-          "countTriggersBy": "",
-          "datasource": {
-            "type": "alexanderzobnin-zabbix-datasource",
-            "uid": "ff5clh86a2mf4a"
-          },
-          "evaltype": "0",
-          "functions": [],
-          "group": {
-            "filter": "ENERGIA"
-          },
-          "host": {
-            "filter": "$Retificadora"
-          },
-          "item": {
-            "filter": "Bateria Li - Status Operacional"
-          },
-          "itemTag": {
-            "filter": ""
-          },
-          "macro": {
-            "filter": ""
-          },
-          "options": {
-            "count": true,
-            "disableDataAlignment": false,
-            "minSeverity": 3,
-            "showDisabledItems": false,
-            "skipEmptyValues": false,
-            "useTrends": "default",
-            "useZabbixValueMapping": false
-          },
-          "proxy": {
-            "filter": ""
-          },
-          "queryType": "0",
-          "refId": "B",
-          "resultFormat": "time_series",
-          "schema": 12,
-          "table": {
-            "skipEmptyValues": false
-          },
-          "tags": {
-            "filter": ""
-          },
-          "textFilter": "",
-          "trigger": {
-            "filter": ""
-          },
-          "triggers": {
-            "acknowledged": 2
-          }
         }
       ],
       "title": "MODO DE OPERAÇÃO",
@@ -1063,7 +976,7 @@
         "content": "<div style=\"font-size:25px;font-weight:700; background-color:#1e2d79;border-radius:10px; text-align:center;\"><p>REDE CC 🔋</p></div>",
         "mode": "markdown"
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [],
       "title": "",
       "transparent": true,
@@ -1174,7 +1087,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -1341,7 +1254,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -1507,7 +1420,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -1731,7 +1644,7 @@
           "sort": "none"
         }
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -1900,7 +1813,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -2014,7 +1927,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
@@ -2123,7 +2036,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.4.0",
+      "pluginVersion": "13.1.0",
       "targets": [
         {
           "application": {
