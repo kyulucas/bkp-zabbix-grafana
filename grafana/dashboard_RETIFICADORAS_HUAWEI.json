@@ -1386,6 +1386,18 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "number"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdhms"
+              }
+            ]
           }
         ]
       },
@@ -1432,7 +1444,33 @@
             "uid": "ff5clh86a2mf4a"
           },
           "evaltype": "0",
-          "functions": [],
+          "functions": [
+            {
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  100
+                ],
+                "name": "scale",
+                "params": [
+                  {
+                    "name": "factor",
+                    "options": [
+                      100,
+                      0.01,
+                      10,
+                      -1
+                    ],
+                    "type": "float"
+                  }
+                ]
+              },
+              "params": [
+                "60"
+              ],
+              "text": "scale(60)"
+            }
+          ],
           "group": {
             "filter": "ENERGIA"
           },
@@ -1488,7 +1526,33 @@
             "uid": "ff5clh86a2mf4a"
           },
           "evaltype": "0",
-          "functions": [],
+          "functions": [
+            {
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  100
+                ],
+                "name": "scale",
+                "params": [
+                  {
+                    "name": "factor",
+                    "options": [
+                      100,
+                      0.01,
+                      10,
+                      -1
+                    ],
+                    "type": "float"
+                  }
+                ]
+              },
+              "params": [
+                "3600"
+              ],
+              "text": "scale(3600)"
+            }
+          ],
           "group": {
             "filter": "ENERGIA"
           },
@@ -2010,7 +2074,21 @@
             ]
           },
           "unit": "dtdhms"
-        }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "number"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dtdhms"
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 3,
@@ -2048,7 +2126,33 @@
             "uid": "ff5clh86a2mf4a"
           },
           "evaltype": "0",
-          "functions": [],
+          "functions": [
+            {
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  100
+                ],
+                "name": "scale",
+                "params": [
+                  {
+                    "name": "factor",
+                    "options": [
+                      100,
+                      0.01,
+                      10,
+                      -1
+                    ],
+                    "type": "float"
+                  }
+                ]
+              },
+              "params": [
+                "60"
+              ],
+              "text": "scale(60)"
+            }
+          ],
           "group": {
             "filter": "ENERGIA"
           },
@@ -2104,7 +2208,33 @@
             "uid": "ff5clh86a2mf4a"
           },
           "evaltype": "0",
-          "functions": [],
+          "functions": [
+            {
+              "def": {
+                "category": "Transform",
+                "defaultParams": [
+                  100
+                ],
+                "name": "scale",
+                "params": [
+                  {
+                    "name": "factor",
+                    "options": [
+                      100,
+                      0.01,
+                      10,
+                      -1
+                    ],
+                    "type": "float"
+                  }
+                ]
+              },
+              "params": [
+                "3600"
+              ],
+              "text": "scale(3600)"
+            }
+          ],
           "group": {
             "filter": "ENERGIA"
           },
