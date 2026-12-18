@@ -195,6 +195,13 @@
             "description": "Tempo de backup do grupo de baterias AcbGroup (hwAcbGroupBackupTime). Faixa: 0 a 256h com precisão de uma casa decimal (0.1h). Se o valor for 2147483647 (0x7FFFFFFF), indica inválido.",
             "preprocessing": [
               {
+                "type": "NOT_MATCHES_REGEX",
+                "parameters": [
+                  "^2147483647$"
+                ],
+                "error_handler": "DISCARD_VALUE"
+              },
+              {
                 "type": "MULTIPLIER",
                 "parameters": [
                   "0.1"
