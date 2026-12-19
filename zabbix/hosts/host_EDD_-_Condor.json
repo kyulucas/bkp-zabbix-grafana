@@ -95,6 +95,7 @@
       {
         "host": "EDD - Condor",
         "name": "EDD - Condor",
+        "status": "DISABLED",
         "templates": [
           {
             "name": "DM DmOS"
