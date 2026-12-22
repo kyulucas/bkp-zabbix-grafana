@@ -102,7 +102,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -224,7 +224,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "refId": "A"
@@ -293,7 +293,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "refId": "A"
@@ -351,7 +351,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -477,7 +477,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -629,7 +629,7 @@
         "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -808,7 +808,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -938,7 +938,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -1066,7 +1066,7 @@
         "textMode": "auto",
         "valueMode": "color"
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -1940,7 +1940,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -2070,7 +2070,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -2201,7 +2201,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -2327,7 +2327,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -2462,10 +2462,11 @@
       "options": {
         "cellHeight": "sm",
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [],
         "zebraStriping": false
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -3316,10 +3317,11 @@
       "options": {
         "cellHeight": "sm",
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [],
         "zebraStriping": false
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -4072,7 +4074,7 @@
         "textMode": "value",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -4279,7 +4281,7 @@
         "textMode": "auto",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -4386,7 +4388,7 @@
             "filter": "ENERGIA"
           },
           "host": {
-            "filter": "ENERGIA POP SIMAO PEREIRA"
+            "filter": "ROUTER WIFI POP SIMAO PEREIRA"
           },
           "item": {
             "filter": "ICMP ping"
@@ -5915,10 +5917,11 @@
       "options": {
         "cellHeight": "sm",
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [],
         "zebraStriping": false
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -6413,7 +6416,7 @@
         "textMode": "value_and_name",
         "wideLayout": true
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
@@ -6651,6 +6654,7 @@
         "cellHeight": "md",
         "frameIndex": 0,
         "showHeader": true,
+        "showRowNumbers": false,
         "sortBy": [
           {
             "desc": true,
@@ -6659,7 +6663,7 @@
         ],
         "zebraStriping": false
       },
-      "pluginVersion": "13.3.0",
+      "pluginVersion": "13.4.0",
       "targets": [
         {
           "application": {
