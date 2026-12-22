@@ -104,7 +104,7 @@
             "filter": "ENERGIA"
           },
           "host": {
-            "filter": "ENERGIA POP SIMAO PEREIRA"
+            "filter": "ROUTER WIFI POP SIMAO PEREIRA"
           },
           "item": {
             "filter": "ICMP ping"
